@@ -1,4 +1,0 @@
-# file: C:\Repositorio\Entity\Repository\D3C_GitHub\connect-devops-demo\new_repo_template\artifacts\common\aws.py
-# hypothesis_version: 6.148.7
-
-[1.0, 2.0, 30.0, 'Code', 'Error', 'Parameter', 'ParameterNotFound', 'RequestLimitExceeded', 'Throttling', 'ThrottlingException', 'Value', '_F', '__name__', 'aws_operation', 'ssm', 'ssm.get_parameter']

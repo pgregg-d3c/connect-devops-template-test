@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\events\notifications.py
-# hypothesis_version: 6.148.7
-
-['0', '123456789012', '2021-11-12T00:00:00Z', ':', 'Arn', 'CreateBucket', 'ENABLED', 'Object Created', 'account', 'aws.s3', 'detail', 'detail-type', 'eventName', 'id', 'region', 'resources', 'source', 'time', 'us-west-2', 'version']

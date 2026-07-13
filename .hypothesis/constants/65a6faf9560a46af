@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\moto_api\__init__.py
-# hypothesis_version: 6.148.7
-
-['athena::execution', 'batch::job', 'dax::cluster', 'dms::connection', 'dsql::cluster', 'ecs::task', 'glue::crawl', 'glue::job_run', 'immediate', 'manual', 'osis::pipeline', 'progression', 's3::keyrestore', 'support::case', 'times']

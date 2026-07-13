@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\core\model.py
-# hypothesis_version: 6.148.7
-
-['_operation_model', '_shape_model', 'awsQueryCompatible', 'codeAliases', 'error', 'exception', 'flattened', 'header', 'headers', 'list', 'location', 'map', 'shapes', 'string', 'structure']

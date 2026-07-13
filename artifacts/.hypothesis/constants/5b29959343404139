@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\instance_types.py
-# hypothesis_version: 6.148.7
-
-['.', '/', 'BareMetal', 'BaselineIops', 'Count', 'CurrentGeneration', 'DefaultCores', 'DefaultVCpus', 'Disks', 'EbsInfo', 'EbsOptimizedInfo', 'EbsOptimizedSupport', 'EfaInfo', 'EfaSupported', 'EnaSupport', 'EncryptionSupport', 'FreeTierEligible', 'HibernationSupported', 'Hypervisor', 'InstanceStorageInfo', 'InstanceType', 'InvalidInstanceType', 'Ipv6Supported', 'Location', 'LocationType', 'MaximumEfaInterfaces', 'MaximumIops', 'MaximumNetworkCards', 'MemoryInfo', 'NetworkInfo', 'NetworkPerformance', 'NvmeSupport', 'ProcessorInfo', 'SizeInGB', 'SizeInMiB', 'SupportedBootModes', 'TotalSizeInGB', 'Type', 'VCpuInfo', 'ValidCores', 'ValidThreadsPerCore', 'availability-zone', 'availability-zone-id', 'bare-metal', 'current-generation', 'free-tier-eligible', 'hypervisor', 'instance-type', 'location', 'region', 'supported-boot-mode']

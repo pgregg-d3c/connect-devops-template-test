@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\flow_logs.py
-# hypothesis_version: 6.148.7
-
-['400', '60', '600', ':', 'AWS::EC2::FlowLog', 'Access error', 'DescribeFlowLogs', 'FAILED', 'FlowLogs', 'Key', 'LogDestination', 'LogDestinationType', 'LogFormat', 'LogGroupName', 'NetworkInterface', 'Properties', 'ResourceId', 'ResourceType', 'SUCCESS', 'Subnet', 'Tags', 'TrafficType', 'VPC', 'Value', 'cloud-watch-logs', 'deliver-log-status', 'flow-log-id', 'log-destination-type', 'log-group-name', 'not provided', 'resource-id', 's3', 'traffic-type']

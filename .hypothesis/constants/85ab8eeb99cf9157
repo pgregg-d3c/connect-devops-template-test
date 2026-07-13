@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\elastic_network_interfaces.py
-# hypothesis_version: 6.148.7
-
-['AIDAIT2UOQQY3AUEMOTO', 'Association', 'Description', 'Ipv6Address', 'IsPrimaryIpv6', 'Primary', 'PrivateDnsName', 'PrivateIpAddress', 'Properties', 'SecurityGroups', 'SubnetId', 'allocationId', 'associationId', 'attached', 'availability-zone', 'available', 'description', 'group-id', 'id', 'interface', 'ipOwnerId', 'ipv6CidrBlock', 'ipv6_address_count', 'ipv6_addresses', 'natEnabled', 'network-interface-id', 'private-ip-address', 'publicDnsName', 'publicIp', 'secondary_ips_count', 'subnet-id', 'true', 'vpc-id']

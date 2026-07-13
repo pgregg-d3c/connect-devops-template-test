@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\cryptography\x509\oid.py
-# hypothesis_version: 6.148.7
-
-['AttributeOID', 'CRLEntryExtensionOID', 'ExtendedKeyUsageOID', 'ExtensionOID', 'NameOID', 'OCSPExtensionOID', 'ObjectIdentifier', 'OtherNameFormOID']

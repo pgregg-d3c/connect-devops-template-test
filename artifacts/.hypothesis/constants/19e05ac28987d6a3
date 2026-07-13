@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\vpc_service_configuration.py
-# hypothesis_version: 6.148.7
-
-['AcceptanceRequired', 'AvailabilityZones', 'Available', 'BaseEndpointDnsNames', 'Gateway', 'Interface', 'Key', 'ManagesVpcEndpoints', 'Owner', 'PrivateDnsName', 'PrivateDnsNames', 'ServiceId', 'ServiceName', 'ServiceType', 'Value', 'network', 'true']

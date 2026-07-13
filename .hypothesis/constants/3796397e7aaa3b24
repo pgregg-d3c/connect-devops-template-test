@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\s3\exceptions.py
-# hypothesis_version: 6.148.7
-
-[400, 403, 404, 405, 409, 412, 416, 'Access Denied', 'AccessDenied', 'AccessForbidden', 'BadRequest', 'BucketAlreadyExists', 'EntityTooSmall', 'FakeDeleteMarker', 'FilterRule.Name', 'InvalidAccessKeyId', 'InvalidArgument', 'InvalidBucket', 'InvalidBucketName', 'InvalidBucketState', 'InvalidObjectState', 'InvalidPart', 'InvalidPartOrder', 'InvalidRange', 'InvalidRequest', 'InvalidStorageClass', 'InvalidTag', 'InvalidToken', 'MalformedACLError', 'MalformedXML', 'MethodNotAllowed', 'NoSuchBucket', 'NoSuchKey', 'NoSuchUpload', 'NoSuchVersion', 'PreconditionFailed', 'RequestID', 'argument_error', 'bucket_error', 'condition_error', 'error_uploadid', 'key_error', 'key_version_error', 'name', 'partNumber', 'range_error', 'single_error', 'storage_error', 'template', 'upload_id', 'value', 'versionId']

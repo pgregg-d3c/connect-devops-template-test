@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\elastic_block_store.py
-# hypothesis_version: 6.148.7
-
-[3000, 'AWS::EC2::Volume', 'AvailabilityZone', 'DescribeSnapshots', 'DescribeVolumes', 'Device', 'ENCRYPT_DECRYPT', 'Encrypted', 'ExcludeBootVolume', 'InstanceId', 'Iops', 'KmsKeyId', 'MultiAttachEnabled', 'Properties', 'SYMMETRIC_DEFAULT', 'Size', 'Throughput', 'UserGroup', 'Volume', 'VolumeAttachment', 'VolumeId', 'VolumeType', 'alias/aws/ebs', 'all', 'attached', 'attachment', 'attachment.device', 'attachment.status', 'availability-zone', 'available', 'completed', 'create-time', 'description', 'detached', 'ec2_backend', 'encrypted', 'from_ami', 'gp2', 'gp3', 'in-use', 'io1', 'io2', 'kms-key-id', 'original-size', 'original-volume-type', 'owner-id', 'owner_id', 'size', 'size/snapshot', 'snapshot-id', 'snapshot_id', 'start-time', 'status', 'target-size', 'target-volume-type', 'true', 'volume', 'volume-id', 'volume-size']

@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\elastic_ip_addresses.py
-# hypothesis_version: 6.148.7
-
-['AWS::EC2::EIP', 'AllocationId', 'DescribeAddresses', 'Domain', 'ElasticAddress', 'InstanceId', 'Properties', 'allocation-id', 'association-id', 'domain', 'instance-id', 'network-interface-id', 'private-ip-address', 'public-ip', 'running', 'standard', 'vpc']

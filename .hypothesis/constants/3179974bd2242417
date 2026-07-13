@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\security_groups.py
-# hypothesis_version: 6.148.7
-
-[100, '-1', '0.0.0.0/0', '1', '17', '6', '::/0', 'ALL', 'CidrIp', 'CidrIpv4', 'CidrIpv6', 'Description', 'FromPort', 'GroupDescription', 'GroupId', 'GroupName', 'IpProtocol', 'Key', 'NONE', 'OwnerId', 'PrefixListId', 'Properties', 'ReferencedGroupId', 'SecurityGroup', 'SecurityGroupIngress', 'SecurityGroupRule', 'Tags', 'ToPort', 'UDp', 'UserId', 'Value', 'VpcId', 'all', 'description', 'ec2_backend', 'group-id', 'group-name', 'icMp', 'icmp', 'ip-permission.cidr', 'owner-id', 'tCp', 'tcp', 'udp', 'vpc-id']

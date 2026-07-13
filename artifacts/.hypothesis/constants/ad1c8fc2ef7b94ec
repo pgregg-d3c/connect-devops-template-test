@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\subnets.py
-# hypothesis_version: 6.148.7
-
-[', ', 'AWS::EC2::Subnet', 'AvailabilityZone', 'CidrBlock', 'DescribeSubnets', 'IP already in use', 'Key', 'Properties', 'RouteTableId', 'State', 'SubnetId', 'Tags', 'Value', 'VpcId', 'associated', 'associationId', 'availability-zone', 'availabilityZone', 'available', 'cidr', 'cidr-block', 'cidrBlock', 'cidr_block', 'default-for-az', 'defaultForAz', 'disassociated', 'ipv6CidrBlock', 'ipv6CidrBlockState', 'state', 'subnet', 'subnet-id', 'us-east-1a', 'vpc-id', 'vpcId']

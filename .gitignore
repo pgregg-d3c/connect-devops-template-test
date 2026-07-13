@@ -1,17 +1,42 @@
+# Environment / secrets (never commit)
+.env
+.env.*
+!.env.template
+
 # Python virtual environments
 .venv/
+venv/
+env/
 
 # Python bytecode and caches
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.hypothesis/
+
+# Test / coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
 # Node / CDK / Serverless
 node_modules/
 .serverless/
 cdk.out/
+*.tsbuildinfo
 
 # Generated local deployment state
 artifacts/manifest.json
 manifest.json
+
+# IDE / editor
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

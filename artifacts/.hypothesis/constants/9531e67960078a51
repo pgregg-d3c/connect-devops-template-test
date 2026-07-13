@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\__init__.py
-# hypothesis_version: 6.148.7
-
-['customer-gateway', 'dhcp-options', 'ec2', 'image', 'instance', 'internet-gateway', 'launch-template', 'network-acl', 'network-interface', 'network-interface-id', 'reserved-instance', 'resourceIdSet', 'route-table', 'security-group', 'snapshot', 'subnet', 'volume', 'vpc', 'vpc-endpoint-service', 'vpn-connection', 'vpn-gateway']

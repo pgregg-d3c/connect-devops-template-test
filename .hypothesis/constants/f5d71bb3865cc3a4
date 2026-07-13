@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\core\custom_responses_mock.py
-# hypothesis_version: 6.148.7
-
-[400, '?', 'Content-Length', 'Content-Type', 'URL does not match', 'UTF-8', 'ascii', 'http', 'read', 'utf8']

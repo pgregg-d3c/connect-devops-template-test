@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\network_acls.py
-# hypothesis_version: 6.148.7
-
-[100, 32767, '-1', '0.0.0.0/0', 'DescribeNetworkAcls', 'Key', 'NetworkAcl', 'NetworkAclEntry', 'Value', 'allow', 'default', 'deny', 'egress', 'entry.cidr', 'entry.egress', 'entry.protocol', 'entry.rule-action', 'entry.rule-number', 'owner-id', 'rule_action', 'rule_number', 'vpc-id']

@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\spot_requests.py
-# hypothesis_version: 6.148.7
-
-[0.0, '+inf', 'AWS::EC2::SpotFleet', 'AllocationStrategy', 'Arn', 'Default', 'EbsOptimized', 'Enabled', 'IamFleetRole', 'IamInstanceProfile', 'ImageId', 'Instance', 'InstanceType', 'KeyName', 'LaunchSpecifications', 'LaunchTemplateId', 'LaunchTemplateName', 'Location', 'Monitoring', 'Overrides', 'Properties', 'SecurityGroups', 'SpotFleetRequest', 'SpotPrice', 'SpotRequestBackend', 'SubnetId', 'TagSpecifications', 'TargetCapacity', 'UserData', 'WeightedCapacity', 'active', 'availability-zone', 'cancelled_running', 'default', 'diversified', 'fulfilled', 'instance-type', 'open', 'pending-evaluation', 'persistent', 'spot', 'spot-fleet-request', 'state', 'terminate']

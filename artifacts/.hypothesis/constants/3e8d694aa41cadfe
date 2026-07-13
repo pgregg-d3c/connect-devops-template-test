@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\cloudwatch\models.py
-# hypothesis_version: 6.148.7
-
-[0.0, 400, 500, ', ', '1', 'ALARM', 'Average', 'Complete', 'Counts', 'DISABLED', 'Dimension', 'Dimensions', 'ENABLED', 'ExceptionType', 'Expression', 'FailureCode', 'FailureDescription', 'FailureResource', 'INSUFFICIENT_DATA', 'Id', 'Label', 'Maximum', 'Metric', 'MetricDatumBase', 'MetricName', 'MetricStat', 'Minimum', 'Name', 'Namespace', 'OK', 'Period', 'ReturnData', 'SELECT', 'SampleCount', 'Stat', 'StateUpdate', 'StatisticValues', 'Sum', 'Timestamp', 'TimestampAscending', 'TimestampDescending', 'Unit', 'Unknown', 'Value', 'Values', 'cloudwatch', 'evaluate', 'id', 'ignore', 'label', 'p', 'status_code', 'timestamps', 'values', '{}']

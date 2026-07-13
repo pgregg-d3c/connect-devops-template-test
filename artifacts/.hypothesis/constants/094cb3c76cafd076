@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\carrier_gateways.py
-# hypothesis_version: 6.148.7
-
-['available', 'carrier-gateway-id', 'deleted', 'id', 'owner-id', 'owner_id', 'state', 'vpc-id', 'vpc_id']

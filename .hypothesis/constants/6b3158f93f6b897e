@@ -1,4 +1,0 @@
-# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\dhcp_options.py
-# hypothesis_version: 6.148.7
-
-[',', 'DescribeDhcpOptions', 'dhcp-options-id', 'domain-name', 'domain-name-servers', 'dopt-', 'key', 'netbios-name-servers', 'netbios-node-type', 'ntp-servers', 'value']
