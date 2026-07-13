@@ -83,6 +83,27 @@ You need, from the client's AWS account:
 - The **deployment role ARN** (trusts GitHub OIDC, has permissions to create the resources above).
 - The **AWS account ID**.
 
+The full role contract — trust policy, the OIDC provider prerequisite, and the exact IAM
+permissions the role needs for all three deploy layers — is documented in
+[`project_docs/DEPLOYMENT_ROLE.md`](project_docs/DEPLOYMENT_ROLE.md). Hand that to whoever
+owns the target AWS account.
+
+> **Trust-policy gotcha:** because the deploy jobs run against a GitHub **Environment**
+> (`dev` / `prod`), the OIDC token's `sub` claim is
+> `repo:<org>/<repo>:environment:<env>` — **not** `...:ref:refs/heads/main`. The role's
+> trust policy must allow the environment subject, e.g.:
+>
+> ```json
+> "Condition": {
+>   "StringEquals": { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
+>   "StringLike":   { "token.actions.githubusercontent.com:sub": "repo:<org>/<repo>:environment:dev" }
+> }
+> ```
+>
+> Add a matching `:environment:prod` entry for prod. A missing/incorrect subject is the
+> usual cause of `Not authorized to perform sts:AssumeRoleWithWebIdentity`. This also
+> requires an IAM OIDC identity provider for `token.actions.githubusercontent.com` in the account.
+
 ---
 
 ## Step 4 — Configure GitHub Environments

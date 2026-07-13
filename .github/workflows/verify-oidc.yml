@@ -1,0 +1,34 @@
+name: Verify OIDC Auth
+
+# Manual-only. Confirms the GitHub OIDC -> IAM role trust works for an environment
+# without deploying anything. Assumes the role and prints the caller identity.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to verify (dev or prod)'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - prod
+
+jobs:
+  verify:
+    name: Verify assume-role
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event.inputs.environment }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Show caller identity
+        run: aws sts get-caller-identity
