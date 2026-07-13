@@ -57,6 +57,13 @@ _EMBEDDING_DIMENSIONS: dict[str, int] = {
 _COLLECTION_ACTIVE_TIMEOUT_SECONDS = 600
 _COLLECTION_POLL_SECONDS = 10
 
+# A freshly created OpenSearch Serverless vector index is not immediately queryable.
+# Bedrock validates the index synchronously during CreateKnowledgeBase and raises a
+# ValidationException ("no such index") until the index propagates across the collection,
+# so that call is retried with a bounded backoff.
+_KB_CREATE_RETRY_TIMEOUT_SECONDS = 300
+_KB_CREATE_RETRY_DELAY_SECONDS = 15
+
 
 def _load_template(template_path: Path | None = None) -> dict[str, Any]:
     """Load the Knowledge Base template JSON from disk.
@@ -440,6 +447,72 @@ def _ensure_vector_index(config: TemplateConfig, endpoint: str, index: str, dime
     _LOGGER.info("Created vector index %s", index)
 
 
+def _is_index_not_ready(error: ClientError) -> bool:
+    """Return whether a CreateKnowledgeBase error is the transient AOSS index-propagation case.
+
+    Args:
+        error: The ``ClientError`` raised by ``bedrock-agent`` CreateKnowledgeBase.
+
+    Returns:
+        ``True`` if the error is a ``ValidationException`` indicating the vector index is not
+        yet available (Bedrock reports a 404 "no such index" or an invalid storage
+        configuration while the newly created index propagates); ``False`` otherwise.
+    """
+    err = error.response.get("Error", {})
+    if err.get("Code") != "ValidationException":
+        return False
+    message = err.get("Message", "").lower()
+    return "no such index" in message or "storage configuration provided is invalid" in message
+
+
+def _create_knowledge_base_with_retry(
+    agent_client: Any,
+    *,
+    kb_name: str,
+    description: str,
+    role_arn: str,
+    knowledge_base_configuration: dict[str, Any],
+    storage_configuration: dict[str, Any],
+) -> str:
+    """Create the Knowledge Base, retrying while the new vector index becomes queryable.
+
+    A freshly created OpenSearch Serverless index is not immediately usable. Bedrock
+    validates it synchronously during CreateKnowledgeBase, so this retries the transient
+    "index not ready" ``ValidationException`` with a bounded backoff and re-raises any other
+    error (or once the timeout is exhausted).
+
+    Args:
+        agent_client: A boto3 ``bedrock-agent`` client.
+        kb_name: The Knowledge Base name.
+        description: The Knowledge Base description.
+        role_arn: The Knowledge Base service role ARN.
+        knowledge_base_configuration: The vector/embedding configuration.
+        storage_configuration: The OpenSearch Serverless storage configuration.
+
+    Returns:
+        The created ``knowledgeBaseId``.
+    """
+    deadline = time.monotonic() + _KB_CREATE_RETRY_TIMEOUT_SECONDS
+    while True:
+        try:
+            response = agent_client.create_knowledge_base(
+                name=kb_name,
+                description=description,
+                roleArn=role_arn,
+                knowledgeBaseConfiguration=knowledge_base_configuration,
+                storageConfiguration=storage_configuration,
+            )
+            return response["knowledgeBase"]["knowledgeBaseId"]
+        except ClientError as error:
+            if not _is_index_not_ready(error) or time.monotonic() >= deadline:
+                raise
+            _LOGGER.info(
+                "Vector index not yet queryable; retrying Knowledge Base creation in %ss",
+                _KB_CREATE_RETRY_DELAY_SECONDS,
+            )
+            time.sleep(_KB_CREATE_RETRY_DELAY_SECONDS)
+
+
 def _find_knowledge_base(agent_client: Any, name: str) -> str | None:
     """Find an existing Knowledge Base by exact name.
 
@@ -583,14 +656,14 @@ def ensure_knowledge_base(config: TemplateConfig, template: dict[str, Any], buck
         )
         _LOGGER.info("Updated existing Knowledge Base %s", kb_name)
     else:
-        response = agent_client.create_knowledge_base(
-            name=kb_name,
+        kb_id = _create_knowledge_base_with_retry(
+            agent_client,
+            kb_name=kb_name,
             description=resolved.get("description", ""),
-            roleArn=role_arn,
-            knowledgeBaseConfiguration=knowledge_base_configuration,
-            storageConfiguration=storage_configuration,
+            role_arn=role_arn,
+            knowledge_base_configuration=knowledge_base_configuration,
+            storage_configuration=storage_configuration,
         )
-        kb_id = response["knowledgeBase"]["knowledgeBaseId"]
         _LOGGER.info("Created Knowledge Base %s", kb_name)
 
     _ensure_data_source(agent_client, kb_id, resource_name(config, "kb-source-ds"), bucket)
