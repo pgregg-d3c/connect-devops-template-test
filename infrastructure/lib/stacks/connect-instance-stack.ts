@@ -239,6 +239,94 @@ export class ConnectInstanceStack extends cdk.Stack {
     });
     lexServiceRoleArnParam.node.addDependency(lexBotRole);
 
+    // Bedrock Knowledge Base service role. The artifact-layer KB deployer resolves this
+    // role's ARN from SSM at `/{prefix}/kb/service-role-arn` (see
+    // artifacts/knowledge_base/templates/bedrock-kb.json) and passes it to
+    // bedrock-agent CreateKnowledgeBase. The KB source bucket (`{prefix}-kb-source`) is
+    // created by that same deployer, so it is referenced here by its well-known name.
+    const knowledgeBaseSourceBucketArn = `arn:aws:s3:::${prefix}-kb-source`;
+
+    const knowledgeBaseRole = new iam.Role(this, 'KnowledgeBaseRole', {
+      roleName: `${prefix}-kb-role`,
+      description: `Service role for the ${prefix} Bedrock Knowledge Base`,
+      assumedBy: new iam.ServicePrincipal('bedrock.amazonaws.com', {
+        conditions: {
+          StringEquals: { 'aws:SourceAccount': this.account },
+          ArnLike: {
+            'aws:SourceArn': `arn:aws:bedrock:${this.region}:${this.account}:knowledge-base/*`,
+          },
+        },
+      }),
+    });
+
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseListModels',
+        effect: iam.Effect.ALLOW,
+        actions: ['bedrock:ListFoundationModels', 'bedrock:ListCustomModels'],
+        resources: ['*'],
+      })
+    );
+
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseInvokeEmbeddingModel',
+        effect: iam.Effect.ALLOW,
+        actions: ['bedrock:InvokeModel'],
+        resources: [`arn:aws:bedrock:${this.region}::foundation-model/*`],
+      })
+    );
+
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseS3ListBucket',
+        effect: iam.Effect.ALLOW,
+        actions: ['s3:ListBucket'],
+        resources: [knowledgeBaseSourceBucketArn],
+        conditions: { StringEquals: { 'aws:ResourceAccount': this.account } },
+      })
+    );
+
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseS3GetObject',
+        effect: iam.Effect.ALLOW,
+        actions: ['s3:GetObject'],
+        resources: [`${knowledgeBaseSourceBucketArn}/*`],
+        conditions: { StringEquals: { 'aws:ResourceAccount': this.account } },
+      })
+    );
+
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseOpenSearchServerlessAccess',
+        effect: iam.Effect.ALLOW,
+        actions: ['aoss:APIAccessAll'],
+        resources: [`arn:aws:aoss:${this.region}:${this.account}:collection/*`],
+        conditions: { StringEquals: { 'aws:ResourceAccount': this.account } },
+      })
+    );
+
+    // The KB source bucket is encrypted with the Connect storage KMS key (the deployer
+    // reads `/{prefix}/connect/kms-key-arn`), so the KB role must decrypt to read objects.
+    knowledgeBaseRole.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'KnowledgeBaseKmsDecrypt',
+        effect: iam.Effect.ALLOW,
+        actions: ['kms:Decrypt', 'kms:GenerateDataKey'],
+        resources: [this.storageKmsKey.keyArn],
+        conditions: {
+          StringLike: { 'kms:ViaService': `s3.${this.region}.amazonaws.com` },
+        },
+      })
+    );
+
+    const kbServiceRoleArnParam = new ssm.StringParameter(this, 'KnowledgeBaseServiceRoleArnParam', {
+      parameterName: `/${prefix}/kb/service-role-arn`,
+      stringValue: knowledgeBaseRole.roleArn,
+    });
+    kbServiceRoleArnParam.node.addDependency(knowledgeBaseRole);
+
     const lambdaFunctionNames = props.lambdaFunctionNames ?? [];
 
     lambdaFunctionNames.forEach((functionName, index) => {

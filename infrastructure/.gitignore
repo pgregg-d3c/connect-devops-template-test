@@ -1,0 +1,7 @@
+# CDK / TypeScript build artifacts
+*.js
+!jest.config.js
+*.d.ts
+node_modules
+# CDK synth output
+cdk.out
