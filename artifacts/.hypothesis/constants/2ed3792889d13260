@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\moto_api\_internal\recorder\models.py
+# hypothesis_version: 6.148.7
+
+['/moto-api/recorder/', 'Content-Length', 'Transfer-Encoding', 'a+', 'ascii', 'body', 'body_encoded', 'bw', 'chunked', 'headers', 'method', 'moto_recording', 'read', 'url', 'utf-8', 'w', 'wsgi.input', '{}']

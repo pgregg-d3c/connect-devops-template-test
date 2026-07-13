@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\cryptography\x509\base.py
+# hypothesis_version: 6.148.7
+
+[160, 1950, '_attributes', 'big', 'value must be bytes']

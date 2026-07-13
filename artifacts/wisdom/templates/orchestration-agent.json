@@ -1,0 +1,4 @@
+{
+  "name": "${PREFIX}-orchestration-agent",
+  "description": "Reusable orchestration agent: retrieve, complete, escalate"
+}

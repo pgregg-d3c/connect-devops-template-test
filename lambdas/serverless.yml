@@ -1,0 +1,222 @@
+service: ${env:CLIENT_CODE}-${opt:stage}-${env:PROJECT_NAME}
+org: d3clarity
+app: connect-devops-demo
+
+frameworkVersion: '4'
+
+custom:
+  clientCode: ${env:CLIENT_CODE, 'd3c'}
+  projectName: ${env:PROJECT_NAME, 'connect'}
+  prefix: ${self:custom.clientCode}-${self:provider.stage}-${self:custom.projectName}
+  connectInstanceId:
+    dev: '760e1f27-2ae7-4890-9a9f-f68648d8ff98'
+    prod: ''
+  aiAssistantId:
+    dev: ''
+    prod: ''
+
+provider:
+  name: aws
+  stackName: ${self:custom.prefix}-serverless
+  runtime: python3.12
+  stage: ${opt:stage, 'dev'}
+  region: ${env:AWS_REGION, 'us-east-1'}
+  memorySize: 128
+  timeout: 10
+  logRetentionInDays: 30
+  tags:
+    STAGE: ${self:provider.stage}
+    resource: ${self:custom.prefix}
+  environment:
+    REGION: ${self:provider.region}
+    CONNECT_INSTANCE_ID: ${self:custom.connectInstanceId.${self:provider.stage}}
+
+package:
+  individually: true
+  patterns:
+    - '!./**'
+    - '!node_modules/**'
+    - '!package*.json'
+    - '!serverless.yml'
+
+functions:
+  AgenticAnswerValidation:
+    name: ${self:custom.prefix}-AgenticAnswerValidation
+    handler: agentic-answer-validation/lambda_function.lambda_handler
+    timeout: 30
+    memorySize: 256
+    role: AgenticAnswerValidationRole
+    package:
+      patterns:
+        - 'agentic-answer-validation/**'
+
+  AgenticQuestionGeneration:
+    name: ${self:custom.prefix}-AgenticQuestionGeneration
+    handler: agentic-question-generation/lambda_function.lambda_handler
+    timeout: 30
+    memorySize: 256
+    role: AgenticQuestionGenerationRole
+    package:
+      patterns:
+        - 'agentic-question-generation/**'
+
+  AgenticUpdateProfileLanguage:
+    name: ${self:custom.prefix}-AgenticUpdateProfileLanguage
+    handler: agentic-demo-update-profile-language/index.lambda_handler
+    timeout: 10
+    role: CustomerProfilesRole
+    environment:
+      CUSTOMER_PROFILES_DOMAIN: ${self:custom.prefix}
+    package:
+      patterns:
+        - 'agentic-demo-update-profile-language/**'
+
+  ConnectAssistantUpdateSessionData:
+    name: ${self:custom.prefix}-ConnectAssistantUpdateSessionData
+    handler: ConnectAssistantUpdateSessionData/index.handler
+    timeout: 10
+    role: QConnectRole
+    environment:
+      AI_ASSISTANT_ID: ${self:custom.aiAssistantId.${self:provider.stage}}
+    package:
+      patterns:
+        - 'ConnectAssistantUpdateSessionData/**'
+
+resources:
+  Resources:
+    AgenticAnswerValidationRole:
+      Type: AWS::IAM::Role
+      Properties:
+        RoleName: ${self:custom.prefix}-AgenticAnswerValidation-role
+        AssumeRolePolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service:
+                  - lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: AgenticAnswerValidationPolicy
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogGroup
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource:
+                    - arn:aws:logs:${self:provider.region}:*:log-group:/aws/lambda/${self:custom.prefix}-AgenticAnswerValidation:*
+                - Effect: Allow
+                  Action:
+                    - bedrock:InvokeModel
+                  Resource:
+                    - arn:aws:bedrock:${self:provider.region}::foundation-model/us.amazon.nova-pro-v1:0
+                - Effect: Allow
+                  Action:
+                    - connect:GetContactAttributes
+                    - connect:UpdateContactAttributes
+                  Resource:
+                    - arn:aws:connect:${self:provider.region}:*:instance/${self:custom.connectInstanceId.${self:provider.stage}}/contact/*
+
+    AgenticQuestionGenerationRole:
+      Type: AWS::IAM::Role
+      Properties:
+        RoleName: ${self:custom.prefix}-AgenticQuestionGeneration-role
+        AssumeRolePolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service:
+                  - lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: AgenticQuestionGenerationPolicy
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogGroup
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource:
+                    - arn:aws:logs:${self:provider.region}:*:log-group:/aws/lambda/${self:custom.prefix}-AgenticQuestionGeneration:*
+                - Effect: Allow
+                  Action:
+                    - bedrock:InvokeModel
+                  Resource:
+                    - arn:aws:bedrock:${self:provider.region}::foundation-model/us.amazon.nova-pro-v1:0
+                - Effect: Allow
+                  Action:
+                    - connect:GetContactAttributes
+                  Resource:
+                    - arn:aws:connect:${self:provider.region}:*:instance/${self:custom.connectInstanceId.${self:provider.stage}}/contact/*
+
+    CustomerProfilesRole:
+      Type: AWS::IAM::Role
+      Properties:
+        RoleName: ${self:custom.prefix}-CustomerProfiles-role
+        AssumeRolePolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service:
+                  - lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: CustomerProfilesPolicy
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogGroup
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource:
+                    - arn:aws:logs:${self:provider.region}:*:log-group:/aws/lambda/${self:custom.prefix}-AgenticUpdateProfileLanguage:*
+                - Effect: Allow
+                  Action:
+                    - profile:UpdateProfile
+                    - profile:GetProfile
+                  Resource:
+                    - arn:aws:profile:${self:provider.region}:*:domains/*
+
+    QConnectRole:
+      Type: AWS::IAM::Role
+      Properties:
+        RoleName: ${self:custom.prefix}-QConnect-role
+        AssumeRolePolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service:
+                  - lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: QConnectPolicy
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogGroup
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource:
+                    - arn:aws:logs:${self:provider.region}:*:log-group:/aws/lambda/${self:custom.prefix}-ConnectAssistantUpdateSessionData:*
+                - Effect: Allow
+                  Action:
+                    - wisdom:UpdateSessionData
+                  Resource:
+                    - arn:aws:wisdom:${self:provider.region}:*:assistant/*/session/*
+                - Effect: Allow
+                  Action:
+                    - connect:DescribeContact
+                  Resource:
+                    - arn:aws:connect:${self:provider.region}:*:instance/${self:custom.connectInstanceId.${self:provider.stage}}/contact/*

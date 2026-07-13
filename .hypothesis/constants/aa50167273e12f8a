@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\route_tables.py
+# hypothesis_version: 6.148.7
+
+['AWS::EC2::Route', 'AWS::EC2::RouteTable', 'DescribeRouteTables', 'DestinationCidrBlock', 'GatewayId', 'GatewayLoadBalancer', 'InstanceId', 'Key', 'NatGatewayId', 'NetworkInterfaceId', 'Properties', 'Route', 'RouteTable', 'RouteTableId', 'TransitGatewayId', 'Value', 'VpcId', 'association.main', 'cidr_block', 'false', 'internet-gateway', 'route-table-id', 'route.gateway-id', 'route.nat-gateway-id', 'true', 'vpc-endpoint', 'vpc-id', 'vpn-gateway']

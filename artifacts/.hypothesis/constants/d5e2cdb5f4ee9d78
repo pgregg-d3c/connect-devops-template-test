@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\secretsmanager\list_secrets\filters.py
+# hypothesis_version: 6.148.7
+
+['!', '([^a-z][a-z]+)', '+', '-', '.', '/', '=', '@', 'FakeSecret', 'Key', 'ReplicaSecret', 'Value', '_']

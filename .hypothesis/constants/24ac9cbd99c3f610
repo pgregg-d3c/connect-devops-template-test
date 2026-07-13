@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\iam\access_control.py
+# hypothesis_version: 6.148.7
+
+['*', ',', '.*', '/', ':role', ';', 'AKIA', 'AWS', 'Action', 'Allow', 'AssumedRoleAccessKey', 'Authorization', 'BucketName', 'Condition', 'Credential=', 'Effect', 'IAMUserAccessKey', 'InvalidId', 'InvalidToken', 'NotAction', 'PermissionResult', 'Principal', 'Resource', 'Signature=', 'SignedHeaders=', 'Statement', 'X-Amz-Date', 'X-Amz-Security-Token', 'ec2', 'policy_document', 'timestamp']

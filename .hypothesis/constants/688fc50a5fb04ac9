@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\amis.py
+# hypothesis_version: 6.148.7
+
+['/dev/sda1', 'Ami', 'DeleteOnTermination', 'DescribeImages', 'DeviceName', 'Ebs', 'Group', 'Key', 'MOTO_AMIS_PATH', 'ResourceType', 'SnapshotId', 'Tags', 'UserGroup', 'UserId', 'Value', 'VolumeSize', 'VolumeType', 'all', 'amazon', 'ami-', 'ami-[a-z0-9]+', 'ami_id', 'architecture', 'available', 'ecs/optimized_amis', 'image', 'image-id', 'is-public', 'kernel-id', 'latest_amis', 'machine', 'marketplace', 'name', 'owner-alias', 'owner-id', 'owner_alias', 'platform', 'product-code', 'product-code.type', 'self', 'simple', 'snapshot', 'source-instance-id', 'standard', 'state', 'uefi', 'us-east-1a', 'userId', 'utf-8', 'virtualization-type']

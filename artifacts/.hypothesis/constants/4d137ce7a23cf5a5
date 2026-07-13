@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\transit_gateway_route_tables.py
+# hypothesis_version: 6.148.7
+
+['active', 'associated', 'available', 'blackhole', 'deleted', 'destinationCidrBlock', 'disabled', 'disassociated', 'enabled', 'id', 'prefixListId', 'resource-id', 'resource-type', 'resourceId', 'resourceType', 'state', 'static', 'transit-gateway-id', 'transit_gateway_id', 'type']

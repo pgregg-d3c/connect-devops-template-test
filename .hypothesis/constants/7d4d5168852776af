@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\internet_gateways.py
+# hypothesis_version: 6.148.7
+
+['InternetGateway', 'Key', 'State', 'Value', 'VpcId', 'attached', 'available', 'detached']

@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\key_pairs.py
+# hypothesis_version: 6.148.7
+
+['DescribeKeyPairs', 'ed25519', 'fingerprint', 'key-name', 'key-pair-id', 'rsa', 'utf-8']

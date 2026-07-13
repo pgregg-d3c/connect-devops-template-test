@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\iam\exceptions.py
+# hypothesis_version: 6.148.7
+
+['DeleteConflict', 'EntityAlreadyExists', 'InvalidInput', 'LimitExceeded', 'MalformedCertificate', 'NoSuchEntity', 'ReportNotPresent', 'ValidationError', 'tags', 'tags.X.member.key']

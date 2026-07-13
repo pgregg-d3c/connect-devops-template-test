@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\exceptions.py
+# hypothesis_version: 6.148.7
+
+[400, 401, 'AuthFailure', 'CidrLimitExceeded', 'DependencyViolation', 'DryRunOperation', 'FlowLogAlreadyExists', 'Gateway.NotAttached', 'IncorrectState', 'InvalidFilter', 'InvalidID', 'InvalidInput', 'InvalidNextToken', 'InvalidParameter', 'InvalidRequest', 'InvalidServiceName', 'InvalidSubnet.Range', 'InvalidVpc.Range', 'MissingInput', 'MissingParameter', 'RequestID', 'RouteAlreadyExists', 'RouteNotSupported', 'TagLimitExceeded', 'UnsupportedTenancy', 'VPCIdNotSpecified', 'VolumeInUse', 'custom_response', 'template']

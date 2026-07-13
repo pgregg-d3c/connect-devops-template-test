@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\core\config.py
+# hypothesis_version: 6.148.7
+
+['DefaultConfig', 'batch', 'core', 'iam', 'iot', 'lambda', 'mock_credentials', 'passthrough', 'reset_boto3_session', 'service_whitelist', 'services', 'stepfunctions', 'urls', 'use_docker', 'use_valid_cert']

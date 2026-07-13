@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ssm\exceptions.py
+# hypothesis_version: 6.148.7
+
+[400, 'Invalid Resource Id', 'InvalidDocument', 'InvalidFilterKey', 'InvalidFilterOption', 'InvalidFilterValue', 'InvalidResourceId', 'InvalidResourceType', 'ParameterNotFound', 'ValidationException']

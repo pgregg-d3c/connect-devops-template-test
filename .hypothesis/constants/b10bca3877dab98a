@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\s3\utils.py
+# hypothesis_version: 6.148.7
+
+['*', '.', '.*', '/', 'CRC32', 'CRC32C', 'DEEP_ARCHIVE', 'EXPRESS_ONEZONE', 'GLACIER', 'GLACIER_IR', 'INTELLIGENT_TIERING', 'ONEZONE_IA', 'REDUCED_REDUNDANCY', 'SHA1', 'STANDARD', 'STANDARD_IA', '\\.', 'amazonaws.com', 'big', 'cache-control', 'content-disposition', 'content-encoding', 'content-language', 'content-md5', 'content-type', 'dispose', 'expires', 'region1', 'region2', 's3://', 'us-east-1', 'www.', 'x-amz-content-crc32', 'x-amz-content-crc32c', 'x-amz-content-sha1', 'x-amz-content-sha256', 'x-robots-tag']

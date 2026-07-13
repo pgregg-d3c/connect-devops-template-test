@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\utilities\aws_headers.py
+# hypothesis_version: 6.148.7
+
+[200, 'TypeDec', 'status', 'utf-8', 'x-amz-crc32', 'x-amzn-requestid']

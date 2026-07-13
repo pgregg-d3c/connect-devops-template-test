@@ -1,0 +1,4 @@
+# file: C:\Repositorio\Entity\Repository\D3C_GitHub\connect-devops-demo\new_repo_template\artifacts\common\config.py
+# hypothesis_version: 6.148.7
+
+['"', '#', "'", '1', '=', 'AWS_ACCOUNT_ID', 'AWS_REGION', 'CLIENT_CODE', 'CONNECT_INSTANCE_ID', 'ENABLE_CONTACT_FLOWS', 'ENABLE_LEX_BOT', 'ENABLE_WISDOM_AGENT', 'KNOWLEDGE_BASE_ID', 'LEX_BOT_ID', 'LEX_LOCALE_ID', 'PROJECT_NAME', 'STAGE', 'WISDOM_ASSISTANT_ID', 'dev', 'en_US', 'export ', 'on', 'prod', 'true', 'us-east-1', 'utf-8', 'yes']

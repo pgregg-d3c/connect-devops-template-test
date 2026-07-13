@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\vpn_gateway.py
+# hypothesis_version: 6.148.7
+
+['AWS::EC2::VPNGateway', 'AmazonSideAsn', 'DescribeVpnGateways', 'InternetGatewayId', 'Properties', 'Type', 'VPCGatewayAttachment', 'VpcId', 'VpnGateway', 'VpnGatewayId', 'attached', 'attachment.state', 'attachment.vpc-id', 'available', 'deleted', 'detached', 'ipsec.1', 'type', 'vpc-', 'vpn-gateway-id']

@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\sts\models.py
+# hypothesis_version: 6.148.7
+
+['#text', ',', ':', ':iam::([0-9]+).+', '@Name', 'AKIAIOSFODNN7EXAMPLE', 'AROA', 'access_key', 'account_id', 'duration', 'external_id', 'policy', 'principal_arn', 'region_name', 'role_session_name', 'saml', 'saml_assertion', 'samlp', 'samlp|Response', 'saml|Assertion', 'saml|Attribute', 'saml|AttributeValue', 'sts', 'utf-8', '|']

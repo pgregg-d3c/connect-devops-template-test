@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\transit_gateway.py
+# hypothesis_version: 6.148.7
+
+['64512', 'AmazonSideAsn', 'Description', 'DnsSupport', 'Key', 'MulticastSupport', 'Properties', 'Tags', 'TransitGateway', 'Value', 'VpnEcmpSupport', 'available', 'disable', 'enable', 'id', 'owner-id', 'owner_id', 'state', 'transit-gateway-id']

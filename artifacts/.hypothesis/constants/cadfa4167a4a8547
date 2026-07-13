@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\fleets.py
+# hypothesis_version: 6.148.7
+
+[0.0, '+inf', 'AllocationStrategy', 'EbsOptimized', 'GroupSet', 'IamInstanceProfile', 'ImageId', 'InstanceType', 'KeyName', 'LaunchTemplateId', 'LaunchTemplateName', 'Monitoring', 'Overrides', 'SpotPrice', 'SpotTargetCapacity', 'SubnetId', 'TagSpecifications', 'TotalTargetCapacity', 'UserData', 'WeightedCapacity', 'active', 'deleted_running', 'deleted_terminating', 'diversified', 'fleet', 'id', 'instance', 'instant', 'on-demand', 'persistent', 'spot', 'terminated', 'termination']

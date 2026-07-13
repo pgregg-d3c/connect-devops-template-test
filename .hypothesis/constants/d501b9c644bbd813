@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\werkzeug\security.py
+# hypothesis_version: 6.148.7
+
+[132, 1000000, '$', '.', '..', '../', '/', ':', 'AUX', 'CON', 'NUL', 'PRN', 'nt', 'pbkdf2', 'scrypt', 'sha256']

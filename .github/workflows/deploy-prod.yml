@@ -1,0 +1,144 @@
+name: Deploy to Prod
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag to deploy (vX.Y.Z)'
+        required: true
+        type: string
+
+jobs:
+  validate:
+    name: Validate Release Tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+      - name: Resolve and validate release tag
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "release" ]; then
+            VERSION="$RELEASE_TAG"
+          else
+            VERSION="$INPUT_VERSION"
+          fi
+          if [ -z "$VERSION" ]; then
+            echo "::error::No release tag was provided for the production deployment."
+            exit 1
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Invalid release tag '$VERSION'. Expected format vX.Y.Z (v followed by three dot-separated non-negative integers)."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  deploy-prod:
+    name: Deploy to Prod
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: prod
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      STAGE: prod
+      CLIENT_CODE: ${{ vars.CLIENT_CODE }}
+      PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      ENABLE_LEX_BOT: ${{ vars.ENABLE_LEX_BOT }}
+      ENABLE_KNOWLEDGE_BASE: ${{ vars.ENABLE_KNOWLEDGE_BASE }}
+      ENABLE_WISDOM_AGENT: ${{ vars.ENABLE_WISDOM_AGENT }}
+      ENABLE_CONTACT_FLOWS: ${{ vars.ENABLE_CONTACT_FLOWS }}
+      LEX_LOCALE_ID: ${{ vars.LEX_LOCALE_ID || 'en_US' }}
+      BEDROCK_EMBEDDING_MODEL_ARN: ${{ vars.BEDROCK_EMBEDDING_MODEL_ARN }}
+      WISDOM_MODEL_ID: ${{ vars.WISDOM_MODEL_ID }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install CDK dependencies
+        working-directory: infrastructure
+        run: npm ci
+
+      - name: Deploy CDK infrastructure
+        working-directory: infrastructure
+        run: npx cdk deploy --all --require-approval never
+        env:
+          CDK_DEFAULT_ACCOUNT: ${{ secrets.AWS_ACCOUNT_ID }}
+          CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
+
+      - name: Install Serverless dependencies
+        working-directory: lambdas
+        run: npm install
+
+      - name: Deploy Lambdas (Serverless Framework)
+        working-directory: lambdas
+        run: npx serverless deploy --stage prod
+        env:
+          SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
+
+      - name: Install artifact deployer dependencies
+        run: pip install -r requirements.txt
+
+      - name: Deploy Connect artifacts
+        run: python artifacts/deploy_artifacts.py
+
+  create-rollback-tag:
+    name: Create Rollback Tag
+    needs:
+      - validate
+      - deploy-prod
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and push rollback tag
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          set -euo pipefail
+          TIMESTAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          ROLLBACK_TAG="rollback-${VERSION}-${TIMESTAMP}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git tag "$ROLLBACK_TAG"; then
+            echo "::error::Failed to create rollback tag $ROLLBACK_TAG. The production deployment is preserved."
+            exit 1
+          fi
+          if ! git push origin "refs/tags/$ROLLBACK_TAG"; then
+            echo "::error::Failed to push rollback tag $ROLLBACK_TAG to origin. The production deployment is preserved."
+            exit 1
+          fi
+          echo "Created and pushed rollback tag $ROLLBACK_TAG"

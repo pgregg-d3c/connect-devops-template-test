@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\customer_gateways.py
+# hypothesis_version: 6.148.7
+
+['available', 'bgp-asn', 'customer-gateway-id', 'deleted', 'ip-address', 'ipsec.1', 'type']

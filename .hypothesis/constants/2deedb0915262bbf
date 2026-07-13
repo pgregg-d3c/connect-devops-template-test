@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\hosts.py
+# hypothesis_version: 6.148.7
+
+['availability-zone', 'available', 'instance-type', 'key', 'off', 'on', 'released', 'state', 'tag-key']

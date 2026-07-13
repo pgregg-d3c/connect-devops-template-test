@@ -1,0 +1,12 @@
+{
+  "name": "connect-template-lambdas",
+  "version": "0.1.0",
+  "description": "Serverless Framework service deploying the connect-template Lambda functions",
+  "private": true,
+  "scripts": {
+    "deploy": "serverless deploy"
+  },
+  "devDependencies": {
+    "serverless": "^4.38.1"
+  }
+}

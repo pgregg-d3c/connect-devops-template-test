@@ -1,0 +1,14 @@
+{
+  "knowledgeBaseName": "${PREFIX}-kb",
+  "description": "Bedrock Knowledge Base over an S3 source bucket",
+  "sourceBucketName": "${PREFIX}-kb-source",
+  "embeddingModelArn": "${BEDROCK_EMBEDDING_MODEL_ARN}",
+  "vectorStore": {
+    "type": "OPENSEARCH_SERVERLESS",
+    "collectionName": "${PREFIX}-kb-collection",
+    "indexName": "${PREFIX}-kb-index"
+  },
+  "roleArnSsmPath": "/${PREFIX}/kb/service-role-arn",
+  "associateWithAssistant": true,
+  "ingestOnDeploy": false
+}

@@ -1,0 +1,17 @@
+# Python virtual environments
+.venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / CDK / Serverless
+node_modules/
+.serverless/
+cdk.out/
+
+# Generated local deployment state
+artifacts/manifest.json
+manifest.json

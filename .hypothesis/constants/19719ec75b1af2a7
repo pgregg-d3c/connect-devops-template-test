@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\reserved_instances.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.05, 100.0, 300, 31536000, 'All Upfront', 'AvailabilityZone', 'InstanceType', 'Linux/UNIX', 'No Upfront', 'OfferingType', 'Partial Upfront', 'ProductDescription', 'USD', '_ri_offerings', 'availability-zone', 'default', 'instance-type', 'm5.large', 'offering-type', 'product-description', 'standard', 't2.micro', 't3.small']

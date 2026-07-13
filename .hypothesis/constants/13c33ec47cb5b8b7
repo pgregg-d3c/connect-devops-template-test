@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\events\utils.py
+# hypothesis_version: 6.148.7
+
+['$.account', '$.detail', '$.detail-type', '$.id', '$.region', '$.resources', '$.source', '$.time', '0', 'Arn', 'EventMessageType', 'Union[str, float]', 'account', 'arn', 'detail', 'detail-type', 'id', 'ingestion-time', 'input_token', 'limit', 'limit_default', 'limit_key', 'list_rules', 'list_targets_by_rule', 'next_token', 'region', 'replay-name', 'resources', 'source', 'time', 'unique_attribute', 'version']

@@ -1,0 +1,4 @@
+# file: C:\Repositorio\Entity\Repository\D3C_GitHub\connect-devops-demo\new_repo_template\artifacts\flows\deploy_flows.py
+# hypothesis_version: 6.148.7
+
+['${PREFIX}', '*.json', 'CONNECT_INSTANCE_ID', 'CONTACT_FLOW', 'ContactFlowId', 'Content', 'Description', 'Id', 'Name', 'SAVED', 'Type', 'connect', 'connectInstanceId', 'content', 'description', 'list_contact_flows', 'name', 'templates', 'type', 'utf-8']

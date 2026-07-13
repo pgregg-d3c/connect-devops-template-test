@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\vpc_peering_connections.py
+# hypothesis_version: 6.148.7
+
+['Active', 'Inactive', 'PeerVpcId', 'Properties', 'VPCPeeringConnection', 'VpcId', 'accept', 'active', 'deleted', 'initiating-request', 'pending-acceptance', 'reject', 'rejected']

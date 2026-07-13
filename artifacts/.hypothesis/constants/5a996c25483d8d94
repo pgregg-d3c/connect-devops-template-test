@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\transit_gateway_attachments.py
+# hypothesis_version: 6.148.7
+
+['ApplianceModeSupport', 'DnsSupport', 'Ipv6Support', 'TransitGateway', 'accept', 'accepter_tgw_info', 'associated', 'available', 'deleted', 'disable', 'disabled', 'enable', 'enabled', 'id', 'local-owner-id', 'ownerId', 'peering', 'pendingAcceptance', 'region', 'reject', 'rejected', 'remote-owner-id', 'requester_tgw_info', 'resource-id', 'resource-type', 'resource_id', 'resource_type', 'state', 'transit-gateway-id', 'transitGatewayId', 'transit_gateway_id', 'vpc', 'vpc-id', 'vpn']

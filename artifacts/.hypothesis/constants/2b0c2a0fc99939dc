@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\cryptography\hazmat\primitives\asymmetric\types.py
+# hypothesis_version: 6.148.7
+
+['PRIVATE_KEY_TYPES', 'PUBLIC_KEY_TYPES']

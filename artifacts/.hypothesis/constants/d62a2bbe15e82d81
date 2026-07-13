@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\ec2\models\nat_gateways.py
+# hypothesis_version: 6.148.7
+
+['AWS::EC2::NatGateway', 'AllocationId', 'NatGateway', 'Properties', 'SubnetId', 'allocationId', 'associationId', 'available', 'deleted', 'nat-gateway-id', 'networkInterfaceId', 'private', 'privateIp', 'public', 'publicIp', 'state', 'subnet-id', 'vpc-id']

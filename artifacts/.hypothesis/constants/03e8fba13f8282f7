@@ -1,0 +1,4 @@
+# file: C:\Users\gerar\AppData\Roaming\Python\Python312\site-packages\moto\s3\select_object_content.py
+# hypothesis_version: 6.148.7
+
+[b':content-type', b':event-type', b':message-type', b'End', b'Records', b'Stats', b'application/octet-stream', b'event', b'text/xml', '!I', '!bh', 'b', 'utf-8']

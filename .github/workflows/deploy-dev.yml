@@ -1,0 +1,76 @@
+name: Deploy to Dev
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-dev:
+    name: Deploy to Dev
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      STAGE: dev
+      CLIENT_CODE: ${{ vars.CLIENT_CODE }}
+      PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      ENABLE_LEX_BOT: ${{ vars.ENABLE_LEX_BOT }}
+      ENABLE_KNOWLEDGE_BASE: ${{ vars.ENABLE_KNOWLEDGE_BASE }}
+      ENABLE_WISDOM_AGENT: ${{ vars.ENABLE_WISDOM_AGENT }}
+      ENABLE_CONTACT_FLOWS: ${{ vars.ENABLE_CONTACT_FLOWS }}
+      LEX_LOCALE_ID: ${{ vars.LEX_LOCALE_ID || 'en_US' }}
+      BEDROCK_EMBEDDING_MODEL_ARN: ${{ vars.BEDROCK_EMBEDDING_MODEL_ARN }}
+      WISDOM_MODEL_ID: ${{ vars.WISDOM_MODEL_ID }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install CDK dependencies
+        working-directory: infrastructure
+        run: npm ci
+
+      - name: Deploy CDK infrastructure
+        working-directory: infrastructure
+        run: npx cdk deploy --all --require-approval never
+        env:
+          CDK_DEFAULT_ACCOUNT: ${{ secrets.AWS_ACCOUNT_ID }}
+          CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
+
+      # - name: Install Serverless dependencies
+      #   working-directory: lambdas
+      #   run: npm install
+
+      # - name: Deploy Lambdas (Serverless Framework)
+      #   working-directory: lambdas
+      #   run: npx serverless deploy --stage dev
+      #   env:
+      #     SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
+
+      - name: Install artifact deployer dependencies
+        run: pip install -r requirements.txt
+
+      - name: Deploy Connect artifacts
+        run: python artifacts/deploy_artifacts.py

@@ -1,0 +1,18 @@
+{
+  "botName": "${PREFIX}-qna-bot",
+  "description": "Minimal Lex V2 bot: QnA intent backed by Amazon Q in Connect",
+  "dataPrivacy": { "childDirected": false },
+  "idleSessionTTLInSeconds": 300,
+  "locale": {
+    "localeId": "${LEX_LOCALE_ID}",
+    "nluConfidenceThreshold": 0.40,
+    "voiceSettings": { "voiceId": "Joanna", "engine": "neural" }
+  },
+  "intents": [
+    {
+      "intentName": "QInConnectIntent",
+      "parentIntentSignature": "AMAZON.QInConnectIntent"
+    }
+  ],
+  "version": { "alias": "prod", "associateWithConnect": true }
+}
